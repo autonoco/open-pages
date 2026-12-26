@@ -8,8 +8,8 @@ Part of the [feature map](../FEATURES.md). Edit this file, then run `node script
 - Each page runs in its own iframe. `packages/core/src/app/lib/frame.ts` builds the iframe URLs and lists every message the two windows send each other with postMessage.
 - React pages and theme demos mount through `packages/core/src/app/frame/main.tsx`. HTML pages and emails are served as whole documents by the dev server.
 - There is no database. Pages, emails, themes and assets are files in the user's workspace. Folders are saved in pages/.folders.json, and comments are markers inside the page source.
-- Everything that writes a file is a dev server route registered in `packages/core/src/vite/api-plugin.ts`, with the shared path checks in `packages/core/src/vite/routes/context.ts`. A built site has none of these routes, so its controls are hidden.
-- `packages/core/src/http/request-guard.ts` checks the origin and content type of every request that writes.
+- Most file writes go through dev server routes registered in `packages/core/src/vite/api-plugin.ts`, with the shared path checks in `packages/core/src/vite/routes/context.ts`. Two plugins also write: `packages/core/src/vite/design-plugin.ts` (its own `/__design` route) and `packages/core/src/vite/current-plugin.ts` (the current page, from a websocket message). A built site has none of these, so its controls are hidden.
+- `packages/core/src/http/request-guard.ts` checks the origin of every request that writes, and the content type only where a route asks for a JSON body, so not on asset uploads.
 - Viewer choices such as sort, viewport, theme and language live in the browser's localStorage.
 
 **Names that mislead**

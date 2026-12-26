@@ -20,7 +20,7 @@ No tag means live. _(partial)_ means some of it works. _(behind a flag)_ means o
 | Email rendering | Renders a react-email component to HTML with inlined styles and a plain text version, and lists classes that did not resolve. | `packages/core/src/vite/emails-plugin.ts` |
 | Export pages and emails | Builds each page into a plain folder that can be put on any static host, and each email into an HTML and a text file. | `packages/core/src/cli/export.ts` |
 | Build the workspace as a static site | Makes a read-only copy of the viewer with every page, theme and email inside it. | `packages/core/src/cli/build.ts` |
-| Versioned asset folder _(partial)_ | Lets a host put each build's JavaScript and CSS in its own folder, so an old tab keeps working after a new build is published. | `packages/core/src/cli/build.ts` |
+| Versioned asset folder _(partial)_ | Lets a host put each build's JavaScript and CSS in its own folder, so an old tab keeps working after a new build is published, as long as the host keeps the earlier folders. | `packages/core/src/cli/build.ts` |
 | Page thumbnails | Shows each page as a picture on its card: a saved image when the build has one, otherwise a small live copy of the page. | `packages/core/src/app/lib/page-thumb.tsx` |
 | Thumbnail capture screen | A bare screen a host can open in a browser to list the pages and photograph each one when it says it is ready. | `packages/core/src/app/gallery-capture.tsx` |
 | Dev server | Starts the live viewer, checks that the skills are current, and prints short readable messages. | `packages/core/src/cli/dev.ts` |

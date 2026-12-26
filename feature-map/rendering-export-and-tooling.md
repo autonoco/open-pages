@@ -124,7 +124,7 @@ Makes a read-only copy of the viewer with every page, theme and email inside it.
 
 ## Versioned asset folder
 
-Lets a host put each build's JavaScript and CSS in its own folder, so an old tab keeps working after a new build is published.
+Lets a host put each build's JavaScript and CSS in its own folder, so an old tab keeps working after a new build is published, as long as the host keeps the earlier folders.
 
 - Reach: `open-pages build --assets-dir <dir>`
 - Start: `packages/core/src/cli/build.ts`
